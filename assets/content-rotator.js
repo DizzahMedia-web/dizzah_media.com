@@ -19,7 +19,12 @@
     return fetch(`${COMMONS}?${params.toString()}`, { headers: { Accept: "application/json" } }).then((r) => { if (!r.ok) throw new Error("Commons unavailable"); return r.json(); }).then((payload) => Object.values(payload.query?.pages || {}).map((item) => {
       const info = item.imageinfo?.[0] || {};
       return { url: info.thumburl || info.url, mime: String(info.mime || ""), title: String(item.title || "World scene").replace(/^File:/i, ""), page: `https://commons.wikimedia.org/wiki/${encodeURIComponent(item.title || "")}` };
-    }).filter((item) => /^https?:\/\//i.test(item.url || "") && (!item.mime || item.mime.startsWith("image/"))));
+    }).filter((item) => {
+      const title = item.title || "";
+      const badTitle = /\b(map|diagram|chart|painting|mural|illustration|scan|plate|specimen|logo|flag|HABS)\b/i.test(title);
+      const badFormat = /\.(tif|tiff|svg|pdf)(?:$|\?)/i.test(item.url || "");
+      return /^https?:\/\//i.test(item.url || "") && (!item.mime || item.mime.startsWith("image/")) && !badTitle && !badFormat;
+    }));
   };
   const render = (card, item, label) => {
     const image = card.querySelector("img");

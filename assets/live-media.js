@@ -5,6 +5,7 @@
   const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best";
   const EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=8";
   const tileMatrix = "GoogleMapsCompatible_Level9";
+  let availableDatePromise;
   const tiles = [
     [3, 3, "Africa & Europe"],
     [4, 3, "Indian Ocean & Asia"],
@@ -17,8 +18,38 @@
     return date.toISOString().slice(0, 10);
   };
 
-  const tileUrl = (daysAgo, row, col) =>
-    `${GIBS}/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${dateFor(daysAgo)}/${tileMatrix}/3/${row}/${col}.jpg`;
+  const tileUrl = (date, row, col) =>
+    `${GIBS}/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${date}/${tileMatrix}/3/${row}/${col}.jpg`;
+
+  const availableDate = () => {
+    if (availableDatePromise) return availableDatePromise;
+    availableDatePromise = (async () => {
+      const cacheKey = "dizzah-gibs-available-date";
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return cached;
+      } catch (error) {}
+      const probe = async (daysAgo) => {
+        try {
+          const response = await fetch(tileUrl(dateFor(daysAgo), 3, 3), { method: "HEAD" });
+          return response.ok;
+        } catch (error) { return false; }
+      };
+      if (await probe(0)) return dateFor(0);
+      let oldest = 365;
+      if (!(await probe(oldest))) return null;
+      let newestUnavailable = 0;
+      while (oldest - newestUnavailable > 1) {
+        const middle = Math.floor((oldest + newestUnavailable) / 2);
+        if (await probe(middle)) oldest = middle;
+        else newestUnavailable = middle;
+      }
+      const date = dateFor(oldest);
+      try { sessionStorage.setItem(cacheKey, date); } catch (error) {}
+      return date;
+    })();
+    return availableDatePromise;
+  };
 
   const escapeHTML = (value) => String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -42,7 +73,7 @@
         <div class="dm-live-grid">
           ${tiles.map((tile, index) => `
             <article class="dm-live-card" data-live-card="${index}">
-              <img src="${tileUrl(1, tile[0], tile[1])}" alt="NASA satellite view: ${tile[2]}" loading="lazy">
+              <img src="assets/gallery.jpg" alt="NASA satellite view: ${tile[2]}" loading="lazy">
               <div class="dm-live-caption"><strong>${tile[2]}</strong><span data-live-date>NASA GIBS</span></div>
             </article>
           `).join("")}
@@ -54,8 +85,10 @@
     return strip;
   };
 
-  const rotateSatellite = (strip) => {
+  const rotateSatellite = async (strip) => {
     const cards = [...strip.querySelectorAll("[data-live-card]")];
+    const firstDate = await availableDate();
+    if (!firstDate) return;
     let frame = 1;
     const update = () => {
       cards.forEach((card, index) => {
@@ -64,9 +97,9 @@
         const date = card.querySelector("[data-live-date]");
         card.classList.add("is-changing");
         window.setTimeout(() => {
-          image.src = tileUrl(frame, row, col);
-          image.alt = `NASA satellite view: ${tiles[index][2]} — ${dateFor(frame)}`;
-          if (date) date.textContent = dateFor(frame);
+          image.src = tileUrl(firstDate, row, col);
+          image.alt = `NASA satellite view: ${tiles[index][2]} — ${firstDate}`;
+          if (date) date.textContent = firstDate;
           card.classList.remove("is-changing");
         }, 240);
       });
@@ -79,6 +112,7 @@
         card.classList.remove("is-changing");
       }, { once: true });
     });
+    update();
     window.setInterval(update, 14000);
   };
 

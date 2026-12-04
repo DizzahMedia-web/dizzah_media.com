@@ -31,7 +31,32 @@
   if (!config || document.querySelector(".dm-page-live")) return;
   const queries = config[3];
   const dateFor = (daysAgo) => { const date = new Date(); date.setUTCDate(date.getUTCDate() - daysAgo); return date.toISOString().slice(0, 10); };
-  const tile = (daysAgo, row, col) => `${GIBS}/${layer}/default/${dateFor(daysAgo)}/${matrix}/3/${row}/${col}.jpg`;
+  const tile = (date, row, col) => `${GIBS}/${layer}/default/${date}/${matrix}/3/${row}/${col}.jpg`;
+  const availableDate = async () => {
+    const cacheKey = "dizzah-gibs-available-date";
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) return cached;
+    } catch (error) {}
+    const probe = async (daysAgo) => {
+      try {
+        const response = await fetch(tile(dateFor(daysAgo), 3, 3), { method: "HEAD" });
+        return response.ok;
+      } catch (error) { return false; }
+    };
+    if (await probe(0)) return dateFor(0);
+    let oldest = 365;
+    if (!(await probe(oldest))) return null;
+    let newestUnavailable = 0;
+    while (oldest - newestUnavailable > 1) {
+      const middle = Math.floor((oldest + newestUnavailable) / 2);
+      if (await probe(middle)) oldest = middle;
+      else newestUnavailable = middle;
+    }
+    const date = dateFor(oldest);
+    try { sessionStorage.setItem(cacheKey, date); } catch (error) {}
+    return date;
+  };
   const escapeHTML = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 
   const create = () => {
@@ -50,7 +75,7 @@
           ${positions.map((position, index) => `
             <article class="dm-page-live-card" data-page-live-card="${index}" data-source="loading">
               <span class="dm-page-live-badge"><i></i> LIVE VISUAL</span>
-              <img src="${tile(1, position[0], position[1])}" alt="${escapeHTML(config[1])} world visual ${index + 1}" loading="lazy">
+              <img src="assets/gallery.jpg" alt="${escapeHTML(config[1])} world visual ${index + 1}" loading="lazy">
               <div class="dm-page-live-card-content"><strong data-page-live-title>${escapeHTML(["Mito na mazingira", "Maua na bustani", "Miji na vivutio"][index])}</strong><span data-page-live-meta>Inapakia picha ya dunia...</span><a data-page-live-credit hidden target="_blank" rel="noopener noreferrer">Chanzo</a></div>
             </article>
           `).join("")}
@@ -72,7 +97,12 @@
       const mime = String(info.mime || "");
       const title = String(item.title || "World scene").replace(/^File:/i, "");
       return { url: info.thumburl || info.url, title, mime, artist: String(info.extmetadata?.Artist?.value || info.extmetadata?.Credit?.value || "Wikimedia Commons"), page: `https://commons.wikimedia.org/wiki/${encodeURIComponent(item.title || "")}` };
-    }).filter((item) => /^https?:\/\//i.test(item.url || "") && (!item.mime || item.mime.startsWith("image/")));
+    }).filter((item) => {
+      const title = item.title || "";
+      const badTitle = /\b(map|diagram|chart|painting|mural|illustration|scan|plate|specimen|logo|flag|HABS)\b/i.test(title);
+      const badFormat = /\.(tif|tiff|svg|pdf)(?:$|\?)/i.test(item.url || "");
+      return /^https?:\/\//i.test(item.url || "") && (!item.mime || item.mime.startsWith("image/")) && !badTitle && !badFormat;
+    });
   };
 
   const renderCommons = (card, item, sourceLabel) => {
@@ -137,6 +167,23 @@
     update(); window.setInterval(update, 18000);
   };
 
-  const init = () => { const section = create(); if (!section) return; loadWorldVisuals(section); loadEvents(section); upgradeStaticContentImages(); };
+  const init = async () => {
+    const section = create();
+    if (!section) return;
+    loadWorldVisuals(section);
+    loadEvents(section);
+    upgradeStaticContentImages();
+    const date = await availableDate();
+    if (!date) return;
+    section.querySelectorAll("[data-page-live-card]").forEach((card, index) => {
+      const image = card.querySelector("img");
+      const position = positions[index];
+      if (image && position && card.dataset.source === "loading") {
+        image.src = tile(date, position[0], position[1]);
+        image.dataset.nasaFallback = image.src;
+        image.addEventListener("error", () => { image.src = "assets/gallery.jpg"; }, { once: true });
+      }
+    });
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
