@@ -985,21 +985,6 @@ form.addEventListener(
             passwordInput.value;
 
 
-        if(
-            email.toLowerCase() !==
-            DIZZAH_OWNER_EMAIL
-        ){
-
-            showMessage(
-                "Usajili wa Newsroom umefungwa kwa Owner pekee.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
         const confirmPassword =
             confirmInput.value;
 
@@ -1112,7 +1097,7 @@ form.addEventListener(
 
             if(data.user){
 
-                if(data.session){
+                    if(data.session){
 
                     showMessage(
                         "Akaunti imetengenezwa. Tunaelekeza...",
@@ -1122,8 +1107,21 @@ form.addEventListener(
                     setTimeout(
                         function(){
 
+                            const next =
+                                new URLSearchParams(window.location.search).get("next");
+                            const safeNext =
+                                next &&
+                                !next.includes("://") &&
+                                !next.startsWith("//")
+                                    ? next
+                                    : null;
+                            const isOwner =
+                                (data.user?.email || "").toLowerCase() ===
+                                DIZZAH_OWNER_EMAIL;
                             window.location.href =
-                                "admin.html";
+                                isOwner
+                                    ? "admin.html"
+                                    : (safeNext || "index.html");
 
                         },
                         1200

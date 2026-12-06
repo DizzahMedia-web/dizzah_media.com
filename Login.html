@@ -801,10 +801,20 @@ function routeAfterLogin(session){
     const sessionEmail =
         (session?.user?.email || "").toLowerCase();
 
+    const next =
+        new URLSearchParams(window.location.search).get("next");
+
+    const safeNext =
+        next &&
+        !next.includes("://") &&
+        !next.startsWith("//")
+            ? next
+            : null;
+
     window.location.href =
         sessionEmail === DIZZAH_OWNER_EMAIL
             ? "admin.html"
-            : "index.html";
+            : (safeNext || "index.html");
 
 }
 
