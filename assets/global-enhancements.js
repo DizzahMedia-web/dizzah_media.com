@@ -34,7 +34,7 @@
     "profile.html": {sw:"Profile",en:"Profile",fr:"Profil",ar:"الملف الشخصي",es:"Perfil",pt:"Perfil",de:"Profil",zh:"个人资料",hi:"प्रोफ़ाइल",tr:"Profil"},
     "about.html": {sw:"Kuhusu Sisi",en:"About",fr:"À propos",ar:"من نحن",es:"Sobre nosotros",pt:"Sobre nós",de:"Über uns",zh:"关于我们",hi:"हमारे बारे में",tr:"Hakkımızda"},
     "contact.html": {sw:"Mawasiliano",en:"Contact",fr:"Contact",ar:"اتصل بنا",es:"Contacto",pt:"Contacto",de:"Kontakt",zh:"联系我们",hi:"संपर्क",tr:"İletişim"},
-    "faq.htm": {sw:"FAQ",en:"FAQ",fr:"FAQ",ar:"الأسئلة الشائعة",es:"Preguntas",pt:"Perguntas",de:"FAQ",zh:"常见问题",hi:"सामान्य प्रश्न",tr:"SSS"}
+    "faq.html": {sw:"FAQ",en:"FAQ",fr:"FAQ",ar:"الأسئلة الشائعة",es:"Preguntas",pt:"Perguntas",de:"FAQ",zh:"常见问题",hi:"सामान्य प्रश्न",tr:"SSS"}
   };
   const labelText = {sw:"Lugha",en:"Language",fr:"Langue",ar:"اللغة",es:"Idioma",pt:"Idioma",de:"Sprache",zh:"语言",hi:"भाषा",tr:"Dil"};
   let preference = localStorage.getItem(storageKey) || "auto";

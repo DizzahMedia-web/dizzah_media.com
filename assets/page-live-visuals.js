@@ -9,6 +9,7 @@
   const matrix = "GoogleMapsCompatible_Level9";
   const positions = [[3, 3], [4, 3], [2, 4]];
   const page = location.pathname.split("/").pop().toLowerCase() || "index.html";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
   const configs = {
     "index.html": ["DIZZAH MEDIA LIVE", "Tanzania → Africa → World", "Mito, bustani, miji na matukio ya dunia zikibadilika.", ["African rivers lakes landscape", "beautiful botanical gardens flowers", "world cities skyline landmarks"]],
     "news.html": ["HABARI LIVE", "Matukio yanayoendelea duniani", "Mandhari halisi za maeneo, miji na matukio ya dunia.", ["African city streets landmarks", "rivers floods waterfalls world", "world news locations landscapes"]],
@@ -24,7 +25,7 @@
     "profile.html": ["DIZZAH MEDIA LIVE", "Our world, our stories", "Brand visuals kutoka Tanzania, Afrika na dunia.", ["African landscapes rivers", "beautiful gardens flowers", "world cities skyline"]],
     "about.html": ["ABOUT DIZZAH • EARTH WATCH", "Tanzania → Africa → World", "Mito, bustani, miji na maeneo yanayotuzunguka.", ["Tanzania landscapes rivers", "African flowers gardens", "world attractions cities"]],
     "contact.html": ["CONTACT THE NEWSROOM", "Send a story from anywhere", "Tuma story kutoka mji, mto au kivutio chochote.", ["African city skyline", "rivers waterfalls world", "beautiful gardens attractions"]],
-    "faq.htm": ["DIZZAH MEDIA LIVE", "Maswali kuhusu live content", "Satellite imagery na world scenes yenye fallback salama.", ["world attractions", "flowers gardens", "rivers waterfalls"]]
+    "faq.html": ["DIZZAH MEDIA LIVE", "Maswali kuhusu live content", "Satellite imagery na world scenes yenye fallback salama.", ["world attractions", "flowers gardens", "rivers waterfalls"]]
   };
 
   const config = configs[page];
@@ -74,7 +75,7 @@
         <div class="dm-page-live-grid">
           ${positions.map((position, index) => `
             <article class="dm-page-live-card" data-page-live-card="${index}" data-source="loading">
-              <span class="dm-page-live-badge"><i></i> LIVE VISUAL</span>
+              <span class="dm-page-live-badge"><i></i> WORLD VISUAL</span>
               <img src="assets/gallery.jpg" alt="${escapeHTML(config[1])} world visual ${index + 1}" loading="lazy">
               <div class="dm-page-live-card-content"><strong data-page-live-title>${escapeHTML(["Mito na mazingira", "Maua na bustani", "Miji na vivutio"][index])}</strong><span data-page-live-meta>Inapakia picha ya dunia...</span><a data-page-live-credit hidden target="_blank" rel="noopener noreferrer">Chanzo</a></div>
             </article>
@@ -132,7 +133,10 @@
       renderCommons(card, pool[cursor % pool.length], ["Mito na mazingira", "Maua na bustani", "Miji na vivutio"][index]);
       cursor += 1;
     });
-    if (pools.some((pool) => pool.length)) { render(); window.setInterval(render, 15000); }
+    if (pools.some((pool) => pool.length)) {
+      render();
+      if (!reduceMotion) window.setInterval(render, 15000);
+    }
   };
 
   const loadEvents = async (section) => {
@@ -145,7 +149,8 @@
       if (!events.length) { output.textContent = "NASA EONET: Hakuna tukio jipya lililoripotiwa kwa sasa."; return; }
       let index = 0;
       const render = () => { const event = events[index % events.length]; const category = event.categories?.[0]?.title || "Earth event"; output.innerHTML = `NASA EONET • <a href="${escapeHTML(event.link || "https://eonet.gsfc.nasa.gov/")}" target="_blank" rel="noopener noreferrer">${escapeHTML(event.title || "Tukio la dunia")}</a> • ${escapeHTML(category)}`; index += 1; };
-      render(); window.setInterval(render, 7000);
+      render();
+      if (!reduceMotion) window.setInterval(render, 7000);
     } catch { output.textContent = "NASA EONET haijapatikana kwa sasa; world visuals zinaendelea kutoka Wikimedia Commons."; }
   };
 
@@ -164,7 +169,8 @@
       window.setTimeout(() => { image.src = item.url; image.alt = `${item.title} — Dizzah Media world visual`; image.title = `Wikimedia Commons: ${item.title}`; image.style.opacity = "1"; }, (cursor % 8) * 70);
     });
     images.forEach((image) => { image.style.transition = "opacity .45s ease, transform .5s ease"; image.addEventListener("error", () => { image.src = image.dataset.originalSrc || "assets/gallery.jpg"; image.style.opacity = "1"; }, { once: true }); });
-    update(); window.setInterval(update, 18000);
+    update();
+    if (!reduceMotion) window.setInterval(update, 18000);
   };
 
   const init = async () => {

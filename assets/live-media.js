@@ -5,6 +5,7 @@
   const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best";
   const EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=8";
   const tileMatrix = "GoogleMapsCompatible_Level9";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
   let availableDatePromise;
   const tiles = [
     [3, 3, "Africa & Europe"],
@@ -113,7 +114,7 @@
       }, { once: true });
     });
     update();
-    window.setInterval(update, 14000);
+    if (!reduceMotion) window.setInterval(update, 14000);
   };
 
   const loadEvents = async (strip) => {
@@ -135,7 +136,7 @@
         cursor += 1;
       };
       render();
-      window.setInterval(render, 8000);
+      if (!reduceMotion) window.setInterval(render, 8000);
     } catch (error) {
       target.textContent = "NASA EONET haijapatikana kwa sasa; satellite visuals zinaendelea.";
     }
