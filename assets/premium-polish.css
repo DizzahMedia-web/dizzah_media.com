@@ -1,0 +1,167 @@
+/* Dizzah Media — Premium visual polish layer
+   Safe additive styles: no content, route, auth or integration changes. */
+:root {
+  --dm-accent: #7c3aed;
+  --dm-accent-2: #c084fc;
+  --dm-ink: #17131f;
+  --dm-surface: #ffffff;
+  --dm-soft: #f7f5fb;
+  --dm-line: rgba(42, 24, 76, .12);
+  --dm-glow: 0 20px 60px rgba(48, 22, 102, .14);
+}
+
+html { background: #fbfaff; }
+body {
+  background:
+    radial-gradient(circle at 92% 3%, rgba(192,132,252,.10), transparent 24rem),
+    linear-gradient(180deg, #fff 0%, #fbfaff 52%, #fff 100%);
+}
+
+/* A quieter, more editorial header across both legacy and shared templates. */
+header,
+.site-header,
+header.site-header {
+  box-shadow: 0 1px 0 rgba(42,24,76,.05), 0 8px 28px rgba(42,24,76,.045);
+}
+
+.brand img,
+.logo img,
+.footer-brand img {
+  filter: drop-shadow(0 7px 14px rgba(91,53,213,.16));
+}
+
+nav a,
+.nav-links a {
+  position: relative;
+}
+
+nav a::after,
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 4px;
+  left: 12px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--dm-accent), var(--dm-accent-2));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s ease;
+}
+
+nav a:hover::after,
+nav a.active::after,
+.nav-links a:hover::after,
+.nav-links a.active::after { transform: scaleX(1); }
+
+/* Shared content surfaces. */
+.card,
+.news-card,
+.content-card,
+.video-card,
+.story-card,
+.movie-card,
+.gallery-card,
+.podcast-card,
+.profile-card,
+.login-card,
+.register-card,
+.result-item {
+  border-color: var(--dm-line);
+  box-shadow: 0 8px 26px rgba(42,24,76,.055);
+}
+
+.card:hover,
+.news-card:hover,
+.content-card:hover,
+.video-card:hover,
+.story-card:hover,
+.movie-card:hover,
+.gallery-card:hover,
+.podcast-card:hover,
+.result-item:hover {
+  border-color: rgba(124,58,237,.35);
+  box-shadow: var(--dm-glow);
+}
+
+.card img,
+.news-card img,
+.content-card img,
+.video-card img,
+.story-card img,
+.movie-card img,
+.gallery-card img,
+.podcast-card img {
+  background: linear-gradient(135deg, #eee8ff, #f8f5ff);
+}
+
+.btn,
+button.btn,
+.nav-cta {
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.btn-primary,
+.btn:not(.btn-outline):not(.btn-dark):not(.btn-white) {
+  box-shadow: 0 10px 24px rgba(91,53,213,.22);
+}
+
+.btn-primary:hover,
+.btn:not(.btn-outline):not(.btn-dark):not(.btn-white):hover {
+  box-shadow: 0 15px 30px rgba(91,53,213,.30);
+}
+
+.hero,
+.page-header,
+.hero-section,
+.cta {
+  isolation: isolate;
+}
+
+.hero::after,
+.page-header::after,
+.hero-section::after,
+.cta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 28rem;
+  height: 28rem;
+  right: -12rem;
+  top: -14rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.18), transparent 68%);
+  pointer-events: none;
+}
+
+.section-head h2,
+.section-title,
+.page-header h1,
+.page-header h2 {
+  text-wrap: balance;
+}
+
+.eyebrow { letter-spacing: .16em; }
+
+footer,
+.footer {
+  background-image: radial-gradient(circle at 80% 0%, rgba(124,58,237,.18), transparent 28rem);
+}
+
+@media (max-width: 760px) {
+  body { background: #fff; }
+  .header-main,
+  .navbar { min-height: 70px; }
+  .brand img,
+  .logo img { max-height: 48px; }
+  section, .section { padding-top: 58px; padding-bottom: 58px; }
+  .section-head { gap: 12px; margin-bottom: 20px; }
+  .hero-buttons, .hero-actions { gap: 9px; }
+  .btn { min-height: 44px; padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a::after,
+  .nav-links a::after { transition: none; }
+}
