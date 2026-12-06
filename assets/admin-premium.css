@@ -1,0 +1,101 @@
+/* Dizzah Media Owner Control Center — additive UI polish only. */
+:root {
+  --owner-ink: #151526;
+  --owner-purple: #6d28d9;
+  --owner-purple-dark: #24104d;
+  --owner-line: rgba(42, 24, 76, .12);
+  --owner-glow: 0 18px 50px rgba(58, 27, 118, .12);
+}
+
+body {
+  background:
+    radial-gradient(circle at 95% 0%, rgba(192,132,252,.10), transparent 28rem),
+    #f7f8fb;
+}
+
+.topbar {
+  background: linear-gradient(110deg, #130a2b, #26104b 60%, #4c1d95) !important;
+  box-shadow: 0 10px 30px rgba(24, 10, 52, .22) !important;
+}
+
+.brand-logo {
+  width: 44px !important;
+  height: 44px !important;
+  overflow: hidden;
+  background: #fff !important;
+}
+
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.top-btn { border-radius: 999px !important; }
+.top-btn:focus-visible,
+.nav-btn:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible { outline: 3px solid #c084fc; outline-offset: 2px; }
+
+.sidebar { box-shadow: 8px 0 30px rgba(42,24,76,.04); }
+.nav-btn.active { background: #f1eafe !important; color: var(--owner-purple) !important; }
+
+.main { max-width: 1500px; }
+.page-header h1 { color: var(--owner-ink); letter-spacing: -.03em; }
+
+.stat-card,
+.panel {
+  border-color: var(--owner-line) !important;
+  box-shadow: 0 8px 26px rgba(42,24,76,.055) !important;
+}
+
+.stat-card { position: relative; overflow: hidden; }
+.stat-card::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  bottom: -34px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.16), transparent 68%);
+  pointer-events: none;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  box-shadow: 0 10px 24px rgba(109,40,217,.22);
+}
+.primary-btn:hover { background: linear-gradient(135deg, #5b21b6, #7e22ce) !important; }
+
+.secondary-btn { border-color: #d8cef3 !important; }
+.secondary-btn:hover { border-color: #b79be8 !important; background: #faf8ff !important; }
+
+input:focus,
+textarea:focus,
+select:focus { border-color: #8b5cf6 !important; box-shadow: 0 0 0 3px rgba(139,92,246,.14) !important; }
+
+.owner-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 15px 17px;
+  color: #3b2761;
+  border: 1px solid #dfd2ff;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #fbf9ff, #f4efff);
+  box-shadow: 0 8px 22px rgba(91,53,213,.08);
+}
+.owner-banner strong { display: block; color: var(--owner-purple-dark); }
+.owner-banner p { margin-top: 2px; color: #6e5a8f; font-size: 12px; }
+.owner-shield { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #6d28d9, #c084fc); font-size: 17px; }
+.owner-mode { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 4px 8px; border-radius: 999px; color: #ede9fe; background: rgba(255,255,255,.13); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
+.owner-mode::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #86efac; box-shadow: 0 0 0 4px rgba(134,239,172,.14); }
+
+@media (max-width: 760px) {
+  .owner-banner { align-items: flex-start; }
+  .owner-mode { display: block; width: fit-content; margin: 6px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-btn { transition: none !important; }
+}
