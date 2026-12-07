@@ -7,4 +7,4 @@ Disallow: /Register.html
 Disallow: /reset-password.html
 Disallow: /Search.html
 Disallow: /article.html
-Sitemap: https://dizzahmedia-web.github.io/Dizzahmedia/sitemap.xml
+Sitemap: https://dizzahmedia.github.io/sitemap.xml
