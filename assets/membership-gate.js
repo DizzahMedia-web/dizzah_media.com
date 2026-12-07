@@ -12,7 +12,7 @@
 
   const SUPABASE_URL = 'https://otmejtcequreccarwvkt.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_9vUQ1lhAWELSbSGrk7Aw_Q_0h0-WvuX';
-  const ownerEmail = 'shabarnkhamisskhamiss@gmail.com';
+  const ownerEmail = 'shabanikhamissally@gmail.com';
   const next = `${page}${location.search}${location.hash}`;
   const nextParam = encodeURIComponent(next);
 
