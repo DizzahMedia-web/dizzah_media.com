@@ -12,7 +12,10 @@
 
   const SUPABASE_URL = 'https://otmejtcequreccarwvkt.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_9vUQ1lhAWELSbSGrk7Aw_Q_0h0-WvuX';
-  const ownerEmail = 'shabanikhamissally@gmail.com';
+  const ownerEmails = new Set([
+    'shabanikhamissally@gmail.com',
+    'shabarnkhamisskhamiss@gmail.com'
+  ]);
   const next = `${page}${location.search}${location.hash}`;
   const nextParam = encodeURIComponent(next);
 
@@ -66,7 +69,7 @@
       if (error) throw error;
       if (data?.session?.user) {
         document.documentElement.classList.remove('dm-membership-pending');
-        document.documentElement.dataset.dmMember = data.session.user.email?.toLowerCase() === ownerEmail ? 'owner' : 'member';
+        document.documentElement.dataset.dmMember = ownerEmails.has(data.session.user.email?.toLowerCase()) ? 'owner' : 'member';
         return;
       }
       renderGate('Karibu kwenye Dizzah Media', 'Preview ipo wazi kwa kila mtu. Jisajili au ingia ili uendelee ndani na kusoma, kutazama na kuchunguza maudhui ya kipekee.');

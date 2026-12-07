@@ -542,6 +542,16 @@ input:focus{
 /* SUPABASE */
 
 const DIZZAH_OWNER_EMAIL = "shabanikhamissally@gmail.com";
+const DIZZAH_OWNER_EMAILS = [
+  "shabanikhamissally@gmail.com",
+  "shabarnkhamisskhamiss@gmail.com"
+];
+
+function isDizzahOwnerEmail(value){
+  return DIZZAH_OWNER_EMAILS.includes(
+    String(value || "").trim().toLowerCase()
+  );
+}
 
 const SUPABASE_URL =
 "https://otmejtcequreccarwvkt.supabase.co";
@@ -633,7 +643,7 @@ loginForm.addEventListener(
       "password"
     ).value;
 
-    if(email.toLowerCase() !== DIZZAH_OWNER_EMAIL){
+    if(!isDizzahOwnerEmail(email)){
       showMessage("Newsroom hii ni ya Owner pekee.", "error");
       return;
     }

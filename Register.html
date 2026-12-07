@@ -779,6 +779,17 @@ input:focus{
 const DIZZAH_OWNER_EMAIL =
     "shabanikhamissally@gmail.com";
 
+const DIZZAH_OWNER_EMAILS = [
+    "shabanikhamissally@gmail.com",
+    "shabarnkhamisskhamiss@gmail.com"
+];
+
+function isDizzahOwnerEmail(value){
+    return DIZZAH_OWNER_EMAILS.includes(
+        String(value || "").trim().toLowerCase()
+    );
+}
+
 const SUPABASE_URL =
     "https://otmejtcequreccarwvkt.supabase.co";
 
@@ -1116,8 +1127,7 @@ form.addEventListener(
                                     ? next
                                     : null;
                             const isOwner =
-                                (data.user?.email || "").toLowerCase() ===
-                                DIZZAH_OWNER_EMAIL;
+                                isDizzahOwnerEmail(data.user?.email);
                             window.location.href =
                                 isOwner
                                     ? "admin.html"

@@ -724,6 +724,17 @@ input:focus{
 const DIZZAH_OWNER_EMAIL =
     "shabanikhamissally@gmail.com";
 
+const DIZZAH_OWNER_EMAILS = [
+    "shabanikhamissally@gmail.com",
+    "shabarnkhamisskhamiss@gmail.com"
+];
+
+function isDizzahOwnerEmail(value){
+    return DIZZAH_OWNER_EMAILS.includes(
+        String(value || "").trim().toLowerCase()
+    );
+}
+
 const SUPABASE_URL =
     "https://otmejtcequreccarwvkt.supabase.co";
 
@@ -812,7 +823,7 @@ function routeAfterLogin(session){
             : null;
 
     window.location.href =
-        sessionEmail === DIZZAH_OWNER_EMAIL
+        isDizzahOwnerEmail(sessionEmail)
             ? "admin.html"
             : (safeNext || "index.html");
 
@@ -833,7 +844,7 @@ forgotPassword.addEventListener(
         const userEmail =
             email.value.trim().toLowerCase();
 
-        if(userEmail !== DIZZAH_OWNER_EMAIL){
+        if(!isDizzahOwnerEmail(userEmail)){
 
             showMessage(
                 "Weka email ya Owner ya Dizzah Media kwanza.",
